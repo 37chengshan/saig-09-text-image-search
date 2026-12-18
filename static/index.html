@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>平安街区 · 一句话查抓拍图片</title>
+<link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="admin-shell">
+  <aside class="sidebar" aria-label="主导航">
+    <div class="team-head">
+      <div class="team-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+          <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M19.5 19.5L15.8 15.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M8.5 11H13.5M11 8.5V13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="team-title">平安街区</div>
+        <div class="team-sub">语义检索与外观查图</div>
+      </div>
+    </div>
+
+    <div class="nav-group">检索模式</div>
+    <nav class="side-nav">
+      <button type="button" class="nav-item active" id="words" aria-pressed="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.75"/>
+          <path d="M19.5 19.5L15.8 15.8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+        <span>描述找图</span>
+      </button>
+      <button type="button" class="nav-item" id="visual" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+          <path d="M12 21.1L6.728 15.256A7.1 7.1 0 1 1 17.272 15.256Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="12" cy="10.5" r="2.2" stroke="currentColor" stroke-width="1.75"/>
+        </svg>
+        <span>外观轨迹</span>
+      </button>
+      <button type="button" class="nav-item" id="add" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+          <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="1.75"/>
+          <path d="M12 8.5V15.5M8.5 12H15.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+        <span>导入图库</span>
+      </button>
+    </nav>
+
+    <div class="nav-group">联动工作台</div>
+    <div class="side-nav">
+      <a class="nav-item" href="http://127.0.0.1:3047/">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+          <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="1.75"/>
+          <path d="M8 9.5H16M8 14H13" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+        <span>统一预警看板</span>
+      </a>
+      <a class="nav-item" href="http://127.0.0.1:3047/vision.html">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+          <path d="M4 9V7.5A3.5 3.5 0 0 1 7.5 4H9M15 4H16.5A3.5 3.5 0 0 1 20 7.5V9M20 15V16.5A3.5 3.5 0 0 1 16.5 20H15M9 20H7.5A3.5 3.5 0 0 1 4 16.5V15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          <circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.75"/>
+        </svg>
+        <span>其他视觉提示</span>
+      </a>
+    </div>
+
+    <div class="nav-group">本机图库管理</div>
+    <div class="lib-card">
+      <div class="lib-count-row">
+        <span>当前索引裁片</span>
+        <strong id="count" class="num">--</strong>
+      </div>
+      <div class="lib-actions">
+        <button type="button" class="ctrl-btn-xs" id="demo">示例图库</button>
+        <button type="button" class="ctrl-btn-xs" id="reset">清空图库</button>
+      </div>
+    </div>
+
+    <div class="side-footer">
+      <div class="side-rule">
+        <span class="rule-dot" aria-hidden="true"></span>
+        <span>无头脸裁片 · 仅作提示</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="top-left">
+        <div class="mobile-brand">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M19.5 19.5L15.8 15.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <strong>平安街区 · 查图</strong>
+        </div>
+        <span class="desk-pill" id="mode-pill">一句话语义查图</span>
+        <span class="top-sub num" id="top-count"></span>
+      </div>
+      <div class="mobile-tabs">
+        <button type="button" class="mtab active" data-mob-mode="09">描述找图</button>
+        <button type="button" class="mtab" data-mob-mode="07">外观轨迹</button>
+        <button type="button" class="mtab" data-mob-mode="add">导入图库</button>
+      </div>
+    </header>
+
+    <main class="content-main">
+      <form id="form" class="search-card">
+        <!-- 隐藏字段承载自写组件的值，保持原有 FormData 字段完全兼容后端 -->
+        <input type="hidden" name="camera" id="f-camera" value="">
+        <input type="hidden" name="date" id="f-date" value="">
+        <input type="hidden" name="start" id="f-start" value="">
+        <input type="hidden" name="end" id="f-end" value="">
+        <input type="hidden" name="site" id="f-site" value="C1">
+        <input type="hidden" name="stamp" id="f-stamp" value="2026-12-18T15:00:00">
+        <input type="hidden" name="minimum" id="f-minimum" value="0.65">
+
+        <!-- #09 中文描述检索区 -->
+        <section id="textline" class="query-block">
+          <div class="search-input-wrap">
+            <svg class="search-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M19.5 19.5L15.8 15.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <input aria-label="中文描述" id="text-input" type="search" name="text" maxlength="128" value="" placeholder="输入中文衣着或随身物件描述，例如：红衣服、双肩包、雨伞…">
+          </div>
+          <div class="quick-chips" aria-label="常用示范描述">
+            <span class="chip-label">快捷示例</span>
+            <button type="button" class="q-chip" data-q="穿红色外套黑色长裤的滑雪者">红衣黑裤滑雪者</button>
+            <button type="button" class="q-chip" data-q="蓝白格子衬衫配一条蓝领带">蓝白格子衬衫领带</button>
+            <button type="button" class="q-chip" data-q="一身黑色的西服打着红领带">黑西服红领带</button>
+            <button type="button" class="q-chip" data-q="穿着绿色上衣和深灰短裤">绿上衣深灰短裤</button>
+            <button type="button" class="q-chip" data-q="白色球衣搭配白色运动短裤">白色球衣短裤</button>
+          </div>
+        </section>
+
+        <!-- #07 框选与导入区 -->
+        <section id="pick" class="pick-block" hidden>
+          <p id="instructions" class="pick-tip">框选衣物或物件区域（无头脸）</p>
+          <div class="pick-row">
+            <label id="autoChoice" class="custom-check">
+              <input type="checkbox" name="auto" checked>
+              <span class="check-box" aria-hidden="true"></span>
+              <span>自动提取衣着和物件</span>
+            </label>
+            <label class="file-btn">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
+                <path d="M12 16V5M12 5L7.5 9.5M12 5L16.5 9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4.5 16.5V18.5C4.5 19.3 5.2 20 6 20H18C18.8 20 19.5 19.3 19.5 18.5V16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span id="file-btn-label">选择本地授权图片</span>
+              <input name="file" id="file-input" type="file" accept="image/jpeg,image/png">
+            </label>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas hidden aria-label="选取外观区域"></canvas>
+            <canvas id="actual" hidden aria-label="所选区域"></canvas>
+          </div>
+
+          <label class="custom-check approve-row">
+            <input type="checkbox" name="approved" value="yes">
+            <span class="check-box" aria-hidden="true"></span>
+            <span id="approval">非监控、非 AI 生成，选区无头脸或身份信息</span>
+          </label>
+
+          <!-- 导入参数（自写点位下拉 + 自写时间输入） -->
+          <div id="ingest" class="ingest-row" hidden>
+            <div class="custom-pop" id="site-picker">
+              <span class="f-label">入库点位</span>
+              <button type="button" class="ctrl-btn" id="site-trigger" aria-haspopup="listbox" aria-expanded="false">
+                <span id="site-label">C1 入口</span>
+                <svg class="chev" viewBox="0 0 24 24" width="13" height="13" fill="none"><path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="popover-menu" id="site-menu" role="listbox" hidden></div>
+            </div>
+            <div class="inline-field">
+              <span class="f-label">拍摄时间</span>
+              <input type="text" class="ctrl-input num" id="stamp-display" value="2026-12-18 15:00:00" placeholder="YYYY-MM-DD HH:MM:SS" aria-label="拍摄时间">
+            </div>
+          </div>
+
+          <!-- #07 相似度下限自写步进器 -->
+          <div id="similar" class="sim-row" hidden>
+            <span class="f-label">相似度下限</span>
+            <div class="custom-stepper">
+              <button type="button" class="step-btn" id="sim-dec" aria-label="降低阈值">−</button>
+              <span class="step-val num" id="sim-val">0.65</span>
+              <button type="button" class="step-btn" id="sim-inc" aria-label="提高阈值">+</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 自写筛选工具条（点位下拉 / 日历选择器 / 时段下拉） -->
+        <div class="filter-bar">
+          <div id="filters" class="filter-group">
+            <div class="custom-pop" id="camera-picker">
+              <button type="button" class="ctrl-btn" id="camera-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="摄像头点位">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true">
+                  <path d="M12 20.5L7 15A6.8 6.8 0 1 1 17 15Z" stroke="currentColor" stroke-width="1.7"/>
+                  <circle cx="12" cy="10.2" r="2" stroke="currentColor" stroke-width="1.7"/>
+                </svg>
+                <span id="camera-label">全部点位</span>
+                <svg class="chev" viewBox="0 0 24 24" width="13" height="13" fill="none"><path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="popover-menu" id="camera-menu" role="listbox" hidden></div>
+            </div>
+
+            <div class="custom-pop" id="date-picker">
+              <button type="button" class="ctrl-btn num" id="date-trigger" aria-haspopup="dialog" aria-expanded="false" aria-label="筛选日期">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true">
+                  <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.7"/>
+                  <path d="M8 3.2V6.5M16 3.2V6.5M3.5 9.5H20.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+                <span id="date-label">全部日期</span>
+              </button>
+              <div class="popover-cal" id="date-popover" role="dialog" aria-label="选择筛选日期" hidden>
+                <div class="cal-head">
+                  <button type="button" class="cal-nav" id="cal-prev-month" aria-label="上个月">‹</button>
+                  <strong id="cal-month-label" class="num"></strong>
+                  <button type="button" class="cal-nav" id="cal-next-month" aria-label="下个月">›</button>
+                </div>
+                <div class="cal-weekdays"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+                <div class="cal-grid num" id="cal-grid"></div>
+                <div class="cal-foot">
+                  <button type="button" class="btn-ghost-sm" id="cal-clear">不限日期</button>
+                  <button type="button" class="btn-ghost-sm" id="cal-demo-day">2026-12-18</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="custom-pop" id="start-picker">
+              <button type="button" class="ctrl-btn num" id="start-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="起始时间">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/>
+                  <path d="M12 7.5V12L15 13.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+                <span id="start-label">开始：不限</span>
+                <svg class="chev" viewBox="0 0 24 24" width="13" height="13" fill="none"><path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="popover-menu time-menu" id="start-menu" role="listbox" hidden></div>
+            </div>
+
+            <div class="custom-pop" id="end-picker">
+              <button type="button" class="ctrl-btn num" id="end-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="截止时间">
+                <span id="end-label">截止：不限</span>
+                <svg class="chev" viewBox="0 0 24 24" width="13" height="13" fill="none"><path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="popover-menu time-menu" id="end-menu" role="listbox" hidden></div>
+            </div>
+          </div>
+
+          <div class="filter-actions">
+            <button type="button" class="ctrl-btn" id="clear">清除筛选</button>
+            <button type="submit" class="btn-cta" id="run">查询 →</button>
+          </div>
+        </div>
+      </form>
+
+      <p id="msg" class="status-bar" role="status"></p>
+      <div id="crops" class="crops-grid"></div>
+      <div id="route" hidden></div>
+
+      <section class="results-section">
+        <div class="results-head">
+          <div class="results-title">
+            <h2 id="heading">候选图片</h2>
+            <span class="hit-badge num" id="hit-badge">0 条</span>
+          </div>
+          <div class="results-tools">
+            <button type="button" class="btn-ghost-sm" id="toggle-all" hidden>全选</button>
+            <button type="button" class="btn-cta-sm" id="zip" disabled>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true">
+                <path d="M12 4.5V15M12 15L8 11M12 15L16 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4.5 16.5V18.5C4.5 19.3 5.2 20 6 20H18C18.8 20 19.5 19.3 19.5 18.5V16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span id="zip-label">导出图片</span>
+            </button>
+          </div>
+        </div>
+        <div id="grid" class="card-grid"></div>
+      </section>
+
+      <footer class="foot-note">外观相似仅作人工复核提示 · 不做人脸识别或身份比对</footer>
+    </main>
+  </div>
+</div>
+
+<!-- 自写轻量确认弹窗（替代浏览器原生 confirm，便于演示截图与无障碍操作） -->
+<dialog id="confirm-dialog" class="confirm-dialog">
+  <h3 id="confirm-title">确认操作</h3>
+  <p id="confirm-body"></p>
+  <div class="dialog-foot">
+    <button type="button" class="ctrl-btn" id="confirm-cancel">取消</button>
+    <button type="button" class="btn-cta-sm" id="confirm-ok">确认 →</button>
+  </div>
+</dialog>
+
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

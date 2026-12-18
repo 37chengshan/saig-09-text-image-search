@@ -1,0 +1,13 @@
+services:
+  caption-retrieval:
+    build: .
+    container_name: saig-09-caption-retrieval
+    ports:
+      - "3146:3146"
+    environment:
+      - PORT=3146
+      - USE_LARGE_SIGLIP=${USE_LARGE_SIGLIP:-0}
+      - BOARD_PORT=${BOARD_PORT:-3047}
+      - HF_HUB_OFFLINE=1
+      - TRANSFORMERS_OFFLINE=1
+    restart: unless-stopped
