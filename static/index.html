@@ -139,6 +139,13 @@
           <div class="match-grid" id="match-grid">
             <p class="card-desc">选择常用检索词或在顶栏输入中文描述开始检索</p>
           </div>
+          <div class="report-table-wrap card-stack-gap" id="hit-table-wrap" hidden>
+            <table class="data-table" id="hit-table">
+              <thead><tr><th data-sort-key="rank">排位</th><th data-sort-key="camera">点位</th><th data-sort-key="tier">匹配分级</th><th data-sort-key="score">匹配度</th><th data-sort-key="stamp">抓拍时间</th><th data-sort-key="action">复核操作</th></tr></thead>
+              <tbody id="hit-tbody"></tbody>
+            </table>
+            <div class="table-pager" id="hit-pager" hidden></div>
+          </div>
         </div>
       </section>
 
